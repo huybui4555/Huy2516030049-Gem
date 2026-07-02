@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUY-2516030049 - Đại Lộ Đá Quý & Trang Sức Toàn Cầu</title>  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>  
+        /* ===== RESET & BASE ===== */  
+        * {  
+            margin: 0;  
+            padding: 0;  
+            box-sizing: border-box;  
+        }      
+        body {  
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;  
+            background: #0c0b0a;  
+            color: #f5e7d9;  
+            line-height: 1.6;  
+            overflow-x: hidden;  
+        }  
+
+        a {  
+            text-decoration: none;  
+            color: inherit;  
+        }  
+
+        /* ===== SCROLLBAR ===== */  
+        ::-webkit-scrollbar { width: 8px; }  
+        ::-webkit-scrollbar-track { background: #1a1614; }  
+        ::-webkit-scrollbar-thumb { background: #c8a97e; border-radius: 4px; }  
+
+        /* ===== ANIMATIONS ===== */  
+        @keyframes fadeInUp {  
+            from { opacity: 0; transform: translateY(40px); }  
+            to   { opacity: 1; transform: translateY(0); }  
+        }  
+        @keyframes float {  
+            0%, 100% { transform: translateY(0px); }  
+            50%      { transform: translateY(-8px); }  
+        }  
+
+        .fade-in-up {  
+            animation: fadeInUp 0.7s ease forwards;  
+            opacity: 0;  
+        }  
+
+        /* ===== HEADER ===== */  
+        .header {  
+            position: fixed;  
+            top: 0;  
+            width: 100%;  
+            background: rgba(12, 11, 10, 0.92);  
+            backdrop-filter: blur(12px);  
+            border-bottom: 1px solid #2a2420;  
+            z-index: 1000;  
+            padding: 12px 40px;  
+            display: flex;  
+            justify-content: space-between;  
+            align-items: center;  
+            transition: 0.3s;  
+        }  
+
+        .logo {  
+            display: flex;  
+            align-items: center;  
+            gap: 12px;  
+        }  
+        .logo i {  
+            font-size: 28px;  
+            color: #c8a97e;  
+        }  
+        .logo h1 {  
+            font-size: 20px;  
+            font-weight: 700;  
+            letter-spacing: 1px;  
+            background: linear-gradient(135deg, #c8a97e, #f0d6a8);  
+            -webkit-background-clip: text;  
+            -webkit-text-fill-color: transparent;  
+        }  
+        .logo span {  
+            font-size: 11px;  
+            color: #8a7a6a;  
+            letter-spacing: 2px;  
+            display: block;  
+        }  
+
+        .nav-links {  
+            display: flex;  
+            gap: 30px;  
+            align-items: center;  
+        }  
+        .nav-links a {  
+            font-size: 13px;  
+            text-transform: uppercase;  
+            letter-spacing: 1.5px;  
+            color: #b0a090;  
+            transition: 0.3s;  
+            position: relative;  
+        }  
+        .nav-links a::after {  
+            content: '';  
+            position: absolute;  
+            bottom: -4px;  
+            left: 0;  
+            width: 0;  
+            height: 2px;  
+            background: #c8a97e;  
+            transition: 0.3s;  
+        }  
+        .nav-links a:hover { color: #f5e7d9; }  
+        .nav-links a:hover::after { width: 100%; }  
+
+        .cart-icon {  
+            font-size: 20px;  
+            color: #c8a97e;  
+            cursor: pointer;  
+            position: relative;  
+        }  
+        .cart-icon .badge {  
+            position: absolute;  
+            top: -8px;  
+            right: -10px;  
+            background: #b8864e;  
+            color: #0c0b0a;  
+            font-size: 10px;  
+            font-weight: 700;  
+            width: 18px;  
+            height: 18px;  
+            border-radius: 50%;  
+            display: flex;  
+            align-items: center;  
+            justify-content: center;  
+        }  
+
+        /* ===== HERO SECTION ===== */  
+        .hero {  
+            margin-top: 70px;  
+            height: 92vh;  
+            background: linear-gradient(135deg, #0c0b0a 30%, #1a1410 70%, #2a1f18 100%);  
+            display: flex;  
+            align-items: center;  
+            justify-content: center;  
+            text-align: center;  
+            position: relative;  
+            overflow: hidden;  
+        }  
+
+        .hero-content {  
+            position: relative;  
+            z-index: 2;  
+            max-width: 800px;  
+            padding: 20px;  
+        }  
+
+        .hero-sub {  
+            font-size: 14px;  
+            letter-spacing: 4px;  
+            text-transform: uppercase;  
+            color: #c8a97e;  
+            margin-bottom: 20px;  
+            font-weight: 300;  
+        }  
+
+        .hero-title {  
+            font-size: clamp(36px, 7vw, 72px);  
+            font-weight: 700;  
+            line-height: 1.1;  
+            margin-bottom: 20px;  
+            background: linear-gradient(135deg, #f5e7d9, #c8a97e, #f0d6a8);  
+            -webkit-background-clip: text;  
+            -webkit-text-fill-color: transparent;  
+        }  
+
+        .hero-desc {  
+            font-size: 18px;  
+            color: #b0a090;  
+            margin-bottom: 40px;  
+            max-width: 600px;  
+            margin-left: auto;  
+            margin-right: auto;  
+        }  
+
+        .hero-btn {  
+            display: inline-block;  
+            padding: 16px 48px;  
+            border: 2px solid #c8a97e;  
+            background: transparent;  
+            color: #f5e7d9;  
+            font-size: 16px;  
+            font-weight: 600;  
+            letter-spacing: 2px;  
+            text-transform: uppercase;  
+            cursor: pointer;  
+            transition: 0.4s;  
+        }  
+        .hero-btn:hover {  
+            background: #c8a97e;  
+            color: #0c0b0a;  
+            box-shadow: 0 0 40px rgba(200,169,126,0.3);  
+        }  
+
+        .hero-scroll {  
+            position: absolute;  
+            bottom: 30px;  
+            left: 50%;  
+            transform: translateX(-50%);  
+            color: #8a7a6a;  
+            font-size: 12px;  
+            letter-spacing: 3px;  
+            text-transform: uppercase;  
+            animation: float 2s ease-in-out infinite;  
+        }  
+
+        /* ===== SECTION TITLE ===== */  
+        .section-title {  
+            text-align: center;  
+            margin-bottom: 60px;  
+        }  
+        .section-title h2 {  
+            font-size: clamp(28px, 4vw, 42px);  
+            font-weight: 700;  
+            margin-bottom: 10px;  
+            background: linear-gradient(135deg, #f5e7d9, #c8a97e);  
+            -webkit-background-clip: text;  
+            -webkit-text-fill-color: transparent;  
+        }  
+        .section-title p {  
+            color: #8a7a6a;  
+            font-size: 15px;  
+            letter-spacing: 2px;  
+        }  
+        .section-title .line {  
+            width: 60px;  
+            height: 2px;  
+            background: linear-gradient(90deg, #c8a97e, transparent);  
+            margin: 15px auto 0;  
+        }  
+
+        /* ===== PRODUCT GRID ===== */  
+        .products-section {  
+            padding: 100px 40px;  
+            background: #0f0d0b;  
+        }  
+
+        .product-grid {  
+            display: grid;  
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));  
+            gap: 30px;  
+            max-width: 1200px;  
+            margin: 0 auto;  
+        }  
+
+        .product-card {  
+            background: linear-gradient(145deg, #181411, #100e0c);  
+            border: 1px solid #2a2420;  
+            border-radius: 16px;  
+            padding: 20px;  
+            text-align: center;  
+            transition: 0.5s;  
+            position: relative;  
+            overflow: hidden;  
+            cursor: pointer;  
+            display: flex;  
+            flex-direction: column;  
+            justify-content: space-between;  
+        }  
+        .product-card:hover {  
+            border-color: #c8a97e;  
+            transform: translateY(-8px);  
+            box-shadow: 0 20px 60px rgba(200,169,126,0.12);  
+        }  
+
+        .product-card .img-wrap {  
+            width: 100%;  
+            height: 200px;  
+            margin-bottom: 15px;  
+            border-radius: 10px;  
+            overflow: hidden;  
+            border: 1px solid #3a3028;  
+        }  
+        .product-card .img-wrap img {  
+            width: 100%;  
+            height: 100%;  
+            object-fit: cover;  
+            transition: 0.5s;  
+        }  
+        .product-card:hover .img-wrap img {  
+            transform: scale(1.1);  
+        }  
+
+        .product-card .gem-badge {  
+            position: absolute;  
+            top: 12px;  
+            right: 12px;  
+            background: #c8a97e;  
+            color: #0c0b0a;  
+            font-size: 9px;  
+            font-weight: 700;  
+            padding: 4px 10px;  
+            border-radius: 20px;  
+            letter-spacing: 1px;  
+            z-index: 2;  
+        }  
+
+        .product-card h3 {  
+            font-size: 17px;  
+            font-weight: 600;  
+            margin-bottom: 6px;  
+            color: #f5e7d9;  
+        }  
+
+        .product-card .price {  
+            font-size: 19px;  
+            font-weight: 700;  
+            color: #c8a97e;  
+            margin: 8px 0 15px;  
+        }  
+
+        .product-card .btn-buy {  
+            display: inline-block;  
+            padding: 10px 30px;  
+            border: 1px solid #3a3028;  
+            background: transparent;  
+            color: #b0a090;  
+            font-size: 12px;  
+            letter-spacing: 1.5px;  
+            text-transform: uppercase;  
+            cursor: pointer;  
+            transition: 0.3s;  
+            border-radius: 6px;  
+            width: 100%;  
+        }  
+        .product-card .btn-buy:hover {  
+            border-color: #c8a97e;  
+            background: #c8a97e;  
+            color: #0c0b0a;  
+        }  
+
+        /* ===== POP-UP MODAL ===== */  
+        .modal-overlay {  
+            position: fixed;  
+            top: 0; left: 0; width: 100%; height: 100%;  
+            background: rgba(0, 0, 0, 0.85);  
+            backdrop-filter: blur(8px);  
+            display: flex; justify-content: center; align-items: center;  
+            z-index: 2000; opacity: 0; pointer-events: none;  
+            transition: all 0.3s ease;  
+        }  
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }  
+        .modal-box {  
+            background: #14110f; border: 1px solid #3a3028;  
+            width: 90%; max-width: 650px; border-radius: 16px;  
+            padding: 30px; position: relative; max-height: 85vh; overflow-y: auto;  
+        }  
+        .close-btn {  
+            position: absolute; top: 15px; right: 20px;  
+            font-size: 28px; cursor: pointer; color: #8a7a6a;  
+        }  
+        .close-btn:hover { color: #c8a97e; }  
+        .modal-flex { display: flex; gap: 20px; margin-bottom: 20px; }  
+        .modal-img { width: 45%; height: 180px; object-fit: cover; border-radius: 10px; border: 1px solid #2a2420; }  
+        .modal-info h3 { color: #c8a97e; font-size: 22px; margin-bottom: 8px; }  
+        .modal-info .m-price { font-size: 20px; font-weight: 700; color: #f5e7d9; margin-bottom: 10px; }  
+        .modal-info p { font-size: 14px; color: #b0a090; line-height: 1.5; }  
+        @media (max-width: 550px) { .modal-flex { flex-direction: column; } .modal-img { width: 100%; } }  
+
+        /* ===== ORDER FORM SECTION ===== */  
+        .order-section {  
+            padding: 100px 40px;  
+            background: linear-gradient(180deg, #0f0d0b, #0c0b0a);  
+        }  
+
+        .order-container {  
+            max-width: 700px;  
+            margin: 0 auto;  
+            background: linear-gradient(145deg, #181411, #100e0c);  
+            border: 1px solid #2a2420;  
+            border-radius: 20px;  
+            padding: 50px 45px;  
+            position: relative;  
+        }  
+
+        .order-container h2 {  
+            text-align: center;  
+            font-size: 26px;  
+            margin-bottom: 8px;  
+            color: #c8a97e;  
+        }  
+        .order-container .sub {  
+            text-align: center;  
+            color: #8a7a6a;  
+            font-size: 14px;  
+            margin-bottom: 35px;  
+            letter-spacing: 1px;  
+        }  
+
+        .form-group {  
+            margin-bottom: 22px;  
+        }  
+        .form-group label {  
+            display: block;  
+            font-size: 13px;  
+            color: #b0a090;  
+            margin-bottom: 6px;  
+            letter-spacing: 1px;  
+            text-transform: uppercase;  
+        }  
+        .form-group label .required {  
+            color: #b8864e;  
+        }  
+
+        .form-group input,  
+        .form-group select {  
+            width: 100%;  
+            padding: 14px 18px;  
+            background: #0c0b0a;  
+            border: 1px solid #2a2420;  
+            border-radius: 10px;  
+            color: #f5e7d9;  
+            font-size: 15px;  
+            outline: none;  
+            transition: 0.3s;  
+        }  
+        .form-group input:focus,  
+        .form-group select:focus {  
+            border-color: #c8a97e;  
+            box-shadow: 0 0 20px rgba(200,169,126,0.08);  
+        }  
+
+        .radio-group {  
+            display: flex;  
+            gap: 30px;  
+            padding: 8px 0;  
+        }  
+        .radio-group label {  
+            display: flex;  
+            align-items: center;  
+            gap: 10px;  
+            font-size: 14px;  
+            color: #b0a090;  
+            cursor: pointer;  
+        }  
+        .radio-group input[type="radio"] {  
+            width: 18px;  
+            height: 18px;  
+            accent-color: #c8a97e;  
+        }  
+
+        .btn-submit {  
+            width: 100%;  
+            padding: 16px;  
+            background: linear-gradient(135deg, #c8a97e, #b8864e);  
+            border: none;  
+            border-radius: 10px;  
+            color: #0c0b0a;  
+            font-size: 16px;  
+            font-weight: 700;  
+            letter-spacing: 2px;  
+            text-transform: uppercase;  
+            cursor: pointer;  
+            transition: 0.4s;  
+            display: flex;  
+            align-items: center;  
+            justify-content: center;  
+            gap: 12px;  
+            margin-top: 10px;  
+        }  
+        .btn-submit:hover {  
+            transform: translateY(-2px);  
+            box-shadow: 0 10px 40px rgba(200,169,126,0.3);  
+        }  
+
+        /* ===== FOOTER ===== */  
+        .footer {  
+            padding: 40px 40px 25px;  
+            border-top: 1px solid #1a1614;  
+            text-align: center;  
+            background: #090807;  
+        }  
+        .footer .brand {  
+            font-size: 18px;  
+            font-weight: 700;  
+            color: #c8a97e;  
+        }  
+        .footer p {  
+            color: #5a4a3a;  
+            font-size: 13px;  
+            margin-top: 8px;  
+        }  
+
+        /* ===== TOAST ===== */  
+        .toast {  
+            position: fixed;  
+            bottom: 30px;  
+            right: 30px;  
+            background: #181411;  
+            border: 1px solid #2a2420;  
+            border-left: 4px solid #c8a97e;  
+            padding: 16px 28px;  
+            border-radius: 12px;  
+            color: #f5e7d9;  
+            font-size: 14px;  
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);  
+            transform: translateX(120%);  
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);  
+            z-index: 9999;  
+        }  
+        .toast.show { transform: translateX(0); }  
+
+        /* ===== RESPONSIVE ===== */  
+        @media (max-width: 768px) {  
+            .header { padding: 12px 20px; }  
+            .nav-links { gap: 16px; }  
+            .hero { height: 80vh; }  
+            .product-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }  
+            .order-container { padding: 30px 20px; }  
+            .radio-group { flex-direction: column; gap: 12px; }  
+        }  
+        @media (max-width: 480px) {  
+            .product-grid { grid-template-columns: 1fr; gap: 20px; }  
+            .hero-title { font-size: 32px; }  
+        }  
+    </style>  
+</head>
+<body>
+
+    <header class="header">  
+        <div class="logo">  
+            <i class="fas fa-gem"></i>  
+            <div>
+                <h1>HUY-2516030049</h1>  
+                <span>Đá Quý Toàn Cầu</span>  
+            </div>
+        </div>  
+        <nav class="nav-links">  
+            <a href="#collection">Bộ Sưu Tập</a>  
+            <a href="#order">Đặt Hàng</a>  
+            <div class="cart-icon">  
+                <i class="fas fa-shopping-bag"></i>  
+                <span class="badge" id="cartCount">0</span>  
+            </div>  
+        </nav>  
+    </header>  
+
+    <section class="hero">  
+        <div class="hero-content">  
+            <p class="hero-sub">✦ Bảo Tàng Trang Sức Xa Xỉ ✦</p>  
+            <h2 class="hero-title">Đá Quý Tự Nhiên<br>Giới Hạn</h2>  
+            <p class="hero-desc">Mỗi viên đá là một kiệt tác của tạo hóa — được chọn lọc từ những mỏ quý giá nhất trên thế giới.</p>  
+            <a href="#collection" class="hero-btn">Khám Phá Ngay</a>  
+        </div>  
+        <div class="hero-scroll">⟐ Cuộn xuống ⟐</div>  
+    </section>  
+
+    <section class="products-section" id="collection">  
+        <div class="section-title">  
+            <h2>Danh Mục Tuyệt Tác</h2>  
+            <p>10 kiệt tác độc bản dành cho những tâm hồn tinh hoa</p>  
+            <div class="line"></div>  
+        </div>  
+        <div class="product-grid" id="productGrid">  
+            </div>  
+    </section>  
+
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-box">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-flex">
+                <img class="modal-img" id="modalImg" src="" alt="">
+                <div class="modal-info">
+                    <h3 id="modalTitle"></h3>
+                    <div class="m-price" id="modalPrice"></div>
+                    <p id="modalDesc"></p>
+                </div>
+            </div>
+            <div style="text-align: right;">
+                <a href="#order" class="btn-submit" onclick="closeModal()" style="display:inline-flex; width:auto; padding:10px 25px; font-size:14px;">Đến Form Đặt Hàng</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="order-section" id="order">  
+        <div class="section-title">  
+            <h2>💎 Đăng Ký Mua Hàng & Thanh Toán Quý Tộc</h2>  
+            <p>Đặt trước — giao nhận tận nơi, chứng thư kiểm định GIA đi kèm</p>  
+            <div class="line"></div>  
+        </div>  
+
+        <div class="order-container">  
+            <h2>📋 Thông Tin Khách Hàng</h2>  
+            <p class="sub">Vui lòng điền đầy đủ thông tin bên dưới</p>  
+
+            <form id="orderForm">  
+                <div class="form-group">  
+                    <label>Họ và tên khách hàng <span class="required">*</span></label>  
+                    <input type="text" id="fullName" placeholder="Nhập họ tên..." required />  
+                </div>  
+
+                <div class="form-group">  
+                    <label>Số điện thoại liên hệ <span class="required">*</span></label>  
+                    <input type="tel" id="phone" placeholder="VD: 0909 123 456" required />  
+                </div>  
+
+                <div class="form-group">  
+                    <label>Chọn sản phẩm <span class="required">*</span></label>  
+                    <select id="productSelect" required>  
+                        <option value="">-- Chọn sản phẩm --</option>  
+                    </select>  
+                </div>  
+
+                <div class="form-group">  
+                    <label>Phương thức thanh toán <span class="required">*</span></label>  
+                    <div class="radio-group">  
+                        <label>  
+                            <input type="radio" name="payment" value="bank" checked />  
+                            <span>🏦 Chuyển khoản Ngân hàng (Ưu tiên VIP)</span>  
+                        </label>  
+                        <label>  
+                            <input type="radio" name="payment" value="cod" />  
+                            <span>📦 Thanh toán khi nhận hàng (COD)</span>  
+                        </label>  
+                    </div>  
+                </div>  
+
+                <button type="submit" class="btn-submit">  
+                    <i class="fas fa-gem"></i> Xác nhận đặt hàng ngay  
+                </button>  
+            </form>  
+        </div>  
+    </section>  
+
+    <footer class="footer">  
+        <div class="brand">💎 HUY — 2516030049 💎</div>  
+        <p>Tất cả các sản phẩm bán ra đều đi kèm chứng thư kiểm định nghiêm ngặt từ GIA, PNJ Lab.</p>  
+        <p>© 2026 HUY Diamond · Đại Lộ Đá Quý & Trang Sức Toàn Cầu</p>  
+    </footer>  
+
+    <div class="toast" id="toast">  
+        <span id="toastMessage">Đặt hàng thành công!</span>  
+    </div>  
+
+    <script>  
+        // Mảng dữ liệu 10 sản phẩm kèm ảnh thật và mô tả chi tiết
+        const products = [  
+            { name: 'Kim Cương Tự Nhiên VVS1', price: '120.000.000đ', img: 'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?q=80&w=600', badge: 'Top 1', desc: 'Đạt nước màu D xuất sắc nhất, độ tinh khiết tuyệt đối VVS1. Giác cắt Ideal chuẩn quốc tế giúp viên kim cương phản xạ ánh sáng rực rỡ tuyệt mỹ.' },  
+            { name: 'Ngọc Lục Bảo Colombia', price: '45.500.000đ', img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=600', badge: 'Nhập khẩu', desc: 'Sở hữu sắc xanh mướt tự nhiên thuần khiết từ mỏ đá quý nổi tiếng Colombia. Mang năng lượng thanh lọc và thịnh vượng bền vững.' },  
+            { name: 'Hồng Ngọc Ruby Huyết Bồ Câu', price: '89.000.000đ', img: 'https://images.unsplash.com/photo-1615655404745-a10d2ec975d0?q=80&w=600', badge: 'Hiếm', desc: 'Dòng Ruby đắt giá nhất thế giới với sắc đỏ rực lửa như máu bồ câu. Thể hiện quyền lực tối thượng và thu hút vượng khí.' },  
+            { name: 'Trụ Thạch Anh Tím VIP', price: '18.200.000đ', img: 'https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?q=80&w=600', badge: 'Phong thủy', desc: 'Khối tinh thể thiên nhiên tích tụ năng lượng từ trường cao, hỗ trợ trấn trạch, chiêu tài và cải thiện bình an gia đạo.' },  
+            { name: 'Nhẫn Kim Cương Đen Carbonado', price: '155.000.000đ', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=600', badge: 'Limited', desc: 'Kiệt tác cá tính vượt thời gian với sắc đen huyền bí kết hợp vỏ nhẫn đính kim cương tấm tinh xảo sang trọng.' },  
+            { name: 'Chuỗi Ngọc Trai Nam Hải Gold', price: '72.000.000đ', img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=600', badge: 'Cao cấp', desc: 'Những viên ngọc trai tự nhiên ánh vàng rực rỡ mang vẻ đẹp quyền quý, biểu tượng cho sự viên mãn trọn vẹn.' },  
+            { name: 'Vòng Bản Ngọc Bích Nephrite', price: '35.000.000đ', img: 'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?q=80&w=600', badge: 'Tự nhiên', desc: 'Chế tác từ ngọc bích Nephrite nguyên khối thượng hạng. Chất ngọc bóng mịn, mang lại vận khí bình an cho người sở hữu.' },  
+            { name: 'Vòng Tay Hổ Phách Baltic', price: '24.000.000đ', img: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=600', badge: 'Cổ điển', desc: 'Hóa thạch nhựa cây hàng triệu năm quý hiếm vùng Baltic, chứa nguồn năng lượng ấm áp tốt cho sức khỏe và tinh thần.' },  
+            { name: 'Mặt Dây Chuyền Topaz Xanh', price: '29.500.000đ', img: 'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?q=80&w=600', badge: 'Xanh', desc: 'Viên đá Topaz trong vắt như nước đại dương được mài giác tinh xảo, giúp cân bằng cảm xúc và xua tan căng thẳng.' },  
+            { name: 'Đá Khối Opal Úc Ngũ Sắc', price: '68.000.000đ', img: 'https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?q=80&w=600', badge: 'Ngũ sắc', desc: 'Hiệu ứng chuyển sắc cầu vồng diệu kỳ độc bản. Mỗi khối đá Opal là một tác phẩm duy nhất không có viên thứ hai.' }  
+        ];  
+
+        const productGrid = document.getElementById('productGrid');  
+        const productSelect = document.getElementById('productSelect');  
+        const cartCount = document.getElementById('cartCount');  
+        const toast = document.getElementById('toast');  
+        const toastMsg = document.getElementById('toastMessage');  
+        const modal = document.getElementById('productModal');
+        let cart = 0;  
+
+        // Hàm render danh sách sản phẩm
+        function renderProducts() {  
+            productGrid.innerHTML = '';  
+            products.forEach((p, idx) => {  
+                const card = document.createElement('div');  
+                card.className = 'product-card fade-in-up';  
+                card.style.animationDelay = `${idx * 0.07}s`;  
+                // Đăng ký sự kiện click vào card để mở Pop-up chi tiết
+                card.setAttribute('onclick', `openModal('${p.name}', '${p.price}', '${p.img}', '${p.desc}')`);
+                card.innerHTML = `  
+                    <span class="gem-badge">${p.badge}</span>  
+                    <div class="img-wrap">
+                        <img src="${p.img}" alt="${p.name}">
+                    </div>
+                    <h3>${p.name}</h3>  
+                    <p class="price">${p.price}</p>  
+                    <button class="btn-buy" data-index="${idx}" onclick="event.stopPropagation(); addToCart('${p.name}')">Xem chi tiết & Mua</button>  
+                `;  
+                productGrid.appendChild(card);  
+            });  
+
+            // Đổ danh sách vào ô Chọn Sản Phẩm của Form
+            productSelect.innerHTML = '<option value="">-- Chọn sản phẩm --</option>';  
+            products.forEach((p, idx) => {  
+                const opt = document.createElement('option');  
+                opt.value = idx;  
+                opt.textContent = `${p.name} — ${p.price}`;  
+                productSelect.appendChild(opt);  
+            });  
+        }  
+
+        // Hàm mở Modal chi tiết sản phẩm
+        function openModal(title, price, imgUrl, desc) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalPrice').innerText = price;
+            document.getElementById('modalImg').src = imgUrl;
+            document.getElementById('modalDesc').innerText = desc;
+            modal.classList.add('active');
+        }
+
+        // Hàm đóng Modal
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        // Thông báo Toast mượt mà
+        function showToast(msg) {  
+            toastMsg.textContent = msg;  
+            toast.classList.add('show');  
+            setTimeout(() => toast.classList.remove('show'), 3000);  
+        }  
+
+        // Thêm vào giỏ hàng
+        function addToCart(productName) {  
+            cart++;  
+            cartCount.textContent = cart;  
+            showToast(`✨ Đã thêm "${productName}" vào danh sách mong muốn!`);  
+        }  
+
+        // Xử lý gửi Form Đặt Hàng
+        document.getElementById('orderForm').addEventListener('submit', (e) => {  
+            e.preventDefault();  
+            const name = document.getElementById('fullName').value.trim();  
+            const phone = document.getElementById('phone').value.trim();  
+            const productIdx = productSelect.value;  
+            const payment = document.querySelector('input[name="payment"]:checked').value;  
+
+            if (!name || !phone || !productIdx) {  
+                showToast('⚠️ Vui lòng điền đầy đủ thông tin bắt buộc!');  
+                return;  
+            }  
+
+            const product = products[parseInt(productIdx)];  
+            const payText = payment === 'bank' ? 'Chuyển khoản NH (VIP)' : 'COD';  
+            
+            showToast(`✅ Thành công! HUY-2516030049 sẽ gọi tư vấn đơn hàng [${product.name}] qua SĐT: ${phone}`);  
+            
+            e.target.reset();  
+            cart++;  
+            cartCount.textContent = cart;  
+        });  
+
+        // Sửa lỗi hàm cuộn trang mượt mà bị mất code ở cuối bài của bạn
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {  
+            anchor.addEventListener('click', function(e) {  
+                e.preventDefault();  
+                const target = document.querySelector(this.getAttribute('href'));  
+                if (target) {  
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });  
+                }  
+            });  
+        });  
+
+        // Khởi chạy hệ thống
+        renderProducts();  
+    </script>  
+</body>
+</html>
